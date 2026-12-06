@@ -2,7 +2,7 @@
 
 # app/helpers/resume_helper.py
 # Combines your resume AI logic + detailed ATS scoring
-# Updated: robust language normalization + consistent OpenRouter usage
+# OpenRouter handles resume analysis; Groq handles project and certificate evaluation.
 
 import json
 import io
@@ -11,7 +11,7 @@ import re
 from datetime import datetime
 from urllib.parse import urlparse
 
-from app.config import db, openrouter_client  # config.py defines db and openrouter_client
+from app.config import db, groq_client, openrouter_client
 
 
 # -------------------------
@@ -339,13 +339,14 @@ def calculate_ats_score(data, text, normalized_languages=None):
 # LLM-based Certificate Evaluation
 # -------------------------
 async def evaluate_certificates(cert_list):
-    """Evaluate certificate worthiness using OpenRouter LLM.
+    """Evaluate certificate worthiness using Groq.
 
     Returns a list of objects with keys:
     certificate, worthiness_score (0-100 int), highlight (bool), reason (str).
     On any error or missing client, returns [].
     """
-    if not openrouter_client:
+    if not groq_client:
+        print("⚠️ Certificate evaluation skipped: GROQ_API_KEY is not configured.")
         return []
 
     if not cert_list:
@@ -372,8 +373,8 @@ async def evaluate_certificates(cert_list):
     )
 
     try:
-        response = openrouter_client.chat.completions.create(
-            model="gpt-4.1-mini",
+        response = groq_client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
             messages=[
                 {
                     "role": "system",
@@ -448,7 +449,7 @@ async def evaluate_certificates(cert_list):
 # LLM-based Project Evaluation
 # -------------------------
 async def evaluate_projects(project_list):
-    """Evaluate projects using OpenRouter LLM.
+    """Evaluate projects using Groq.
 
     Expects project_list as a list of strings or dicts from the resume JSON.
     Returns a list of objects with keys as per the strict schema:
@@ -473,7 +474,8 @@ async def evaluate_projects(project_list):
     On any error, returns [].
     """
 
-    if not openrouter_client:
+    if not groq_client:
+        print("⚠️ Project evaluation skipped: GROQ_API_KEY is not configured.")
         return []
 
     if not project_list:
@@ -540,8 +542,8 @@ async def evaluate_projects(project_list):
     )
 
     try:
-        response = openrouter_client.chat.completions.create(
-            model="gpt-4.1-mini",
+        response = groq_client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
             messages=[
                 {
                     "role": "system",

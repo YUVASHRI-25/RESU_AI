@@ -6,7 +6,6 @@ import Features from './pages/Features';
 import Contact from './pages/Contact';
 import Login from './pages/Login';
 import Admin from './pages/Admin/Admin';
-import Admin1 from './pages/Admin/Admin_Resume_Filter';
 import User from './pages/user/user';
 import Trainer from './pages/Trainer/Trainer';
 import ProtectedRoute from './components/ProtectedRoute';

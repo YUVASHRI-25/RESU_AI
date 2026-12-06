@@ -4,7 +4,7 @@ import {
   Upload, Target, Briefcase, MessageSquare, CheckCircle, AlertCircle, Info, 
   TrendingUp, Award, FileText, User, Mail, Phone, Calendar, BookOpen, Rocket, 
   Code, GraduationCap, Zap, ChevronDown, ChevronUp, PlayCircle, Star, Trophy,
-  Layers, GitBranch, Clock, ArrowRight, Lightbulb, PenTool, Wrench, FolderOpen
+  Layers, GitBranch, Clock, ArrowRight, Lightbulb, Wrench, FolderOpen
 } from 'lucide-react';
 import Sidebar from '../../components/Sidebar';
 
@@ -121,7 +121,7 @@ export default function UserDashboard() {
         const userGroupAliases = deptGroups[userDeptGroup];
         
         // Split company departments by common separators and check each
-        const companyDepts = compDeptLower.split(/[,;|\/&\n]+/).map(d => d.trim());
+        const companyDepts = compDeptLower.split(/[,;|/&\n]+/).map(d => d.trim());
         
         for (const compDept of companyDepts) {
           // Check if this company department matches any alias of user's group
@@ -317,8 +317,6 @@ export default function UserDashboard() {
     });
   }, []);
 
-  const email = localStorage.getItem("email");
-
   const fetchGuidance = useCallback(async (forceRegenerate = false) => {
     if (!resumeData?.data || guidanceLoading) return;
     
@@ -497,11 +495,17 @@ export default function UserDashboard() {
   const uploadResume = async (file) => {
     if (!file) return;
 
+    const accountEmail = localStorage.getItem("email");
+    if (!accountEmail || ["null", "undefined"].includes(accountEmail.trim().toLowerCase())) {
+      setError("Your sign-in email is missing. Please sign in again.");
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
     const formData = new FormData();
-    formData.append('email', email);
+    formData.append('email', accountEmail);
     formData.append('file', file);
 
     try {

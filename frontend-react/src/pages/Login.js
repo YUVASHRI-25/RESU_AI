@@ -50,6 +50,7 @@ export default function Login() {
 
       // persist token for subsequent protected requests
       localStorage.setItem("access_token", token);
+      localStorage.setItem("email", data.user?.email || email);
 
       // Verify token and redirect to user dashboard
       const verify = await fetch("http://localhost:8000/auth/verify_token", {
@@ -107,6 +108,7 @@ export default function Login() {
 
       // persist token for subsequent protected requests
       localStorage.setItem("access_token", token);
+      localStorage.setItem("email", data.user?.email || email);
 
       // Step 2: Verify token using Authorization header
       const verify = await fetch("http://localhost:8000/auth/verify_token", {

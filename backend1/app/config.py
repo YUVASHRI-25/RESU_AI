@@ -57,6 +57,18 @@ if OPENROUTER_API_KEY:
 else:
     print("⚠️ OPENROUTER_API_KEY missing from .env")
 
+# --- Groq (project and certificate evaluation) ---
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+
+groq_client = None
+if GROQ_API_KEY:
+    groq_client = OpenAI(
+        base_url="https://api.groq.com/openai/v1",
+        api_key=GROQ_API_KEY,
+    )
+else:
+    print("⚠️ GROQ_API_KEY missing from .env (project and certificate evaluations are disabled)")
+
 # --- GitHub Token ---
 GITHUB_TOKEN_ENV = os.getenv("GITHUB_TOKEN")
 if not GITHUB_TOKEN_ENV:

@@ -39,6 +39,12 @@ def get_user_info(email: str):
 async def upload_resume(email: str = Form(...), file: UploadFile = File(...)):
     if not file:
         raise HTTPException(status_code=400, detail="No file uploaded")
+    email = email.strip()
+    if not email or email.lower() in {"null", "undefined"}:
+        raise HTTPException(
+            status_code=400,
+            detail="Your sign-in email is missing. Please sign in again.",
+        )
     print(f"🔎 upload_resume called for: {email}, filename: {getattr(file, 'filename', None)}")
 
     try:

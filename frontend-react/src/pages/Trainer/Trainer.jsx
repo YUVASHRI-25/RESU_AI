@@ -351,33 +351,6 @@ const handleSort = (key) => {
   });
 };
 
-  // ===== Skillset Management Functions =====
-  const fetchSkillsetPreview = async (uploadId = null) => {
-    const token = localStorage.getItem('access_token');
-    setSkillsetLoading(true);
-    setSkillsetError(null);
-    try {
-      const response = await fetch('http://127.0.0.1:8000/admin/skillset_preview', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const data = await response.json();
-      if (response.ok) {
-        // If we have an uploadId, update that specific upload's data
-        if (uploadId) {
-          setSkillsetUploads(prev => prev.map(u => 
-            u.id === uploadId ? { ...u, data: data.sheets } : u
-          ));
-        }
-      } else {
-        setSkillsetError(data.detail || 'Failed to load skillset');
-      }
-    } catch (err) {
-      setSkillsetError(err.message || 'Failed to load skillset');
-    } finally {
-      setSkillsetLoading(false);
-    }
-  };
-
   const handleTopResumeFiles = (e) => {
     const files = Array.from(e.target.files || []);
     if (!files.length) return;
