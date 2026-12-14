@@ -1,110 +1,108 @@
-**🚀 Resume Insight – AI-Driven Smart Hiring & Career Assistance Platform**
+# 🚀 Resume Insight – AI-Driven Smart Hiring & Career Assistance Platform
 
-Resume Insight is a cutting-edge AI-powered platform designed to transform the hiring and career preparation process. It integrates intelligent automation, resume analysis, and personalized guidance to serve three distinct audiences: HR professionals, placement trainers, and job seekers. The platform simplifies complex tasks, ensures accuracy, and empowers users to make informed career decisions.
+Resume Insight is an AI-powered platform designed to transform the hiring and career preparation process. It integrates intelligent automation, resume analysis, and personalized guidance to serve three distinct audiences: **HR professionals**, **placement trainers**, and **job seekers**.
 
+<img width="1915" height="917" alt="Resume Insight Dashboard" src="https://github.com/user-attachments/assets/d0038f2a-8cb2-4029-808e-f0958b7d1cd1" />
 
-<img width="1915" height="917" alt="image" src="https://github.com/user-attachments/assets/d0038f2a-8cb2-4029-808e-f0958b7d1cd1" />
+<img width="1061" height="1081" alt="Resume Insight Analysis View" src="https://github.com/user-attachments/assets/694f7ecc-0922-4b74-bcb8-e423d685722c" />
 
-<img width="1061" height="1081" alt="image" src="https://github.com/user-attachments/assets/694f7ecc-0922-4b74-bcb8-e423d685722c" />
+---
 
+## 🔖 Project Overview
 
-**🔖 Project Overview**
+Recruitment and career development often involve repetitive, error-prone processes: HR teams struggle with large volumes of resumes, trainers find it challenging to evaluate students systematically, and job seekers are unsure how to optimize their resumes for modern hiring systems.
 
-Recruitment and career development often involve repetitive, error-prone processes: HR teams struggle with large volumes of resumes, trainers find it challenging to evaluate students systematically, and job seekers are unsure how to optimize their resumes for modern hiring systems. Resume Insight addresses these challenges through data-driven evaluation, automated analysis, and actionable recommendations.
+Resume Insight addresses these challenges through data-driven evaluation, automated analysis, and actionable recommendations across three specialized modules.
 
-The platform is divided into three specialized modules, each tailored to meet the specific needs of its users while maintaining a seamless workflow.
+---
 
+## 📁 Project Structure
 
-
-## Project Structure
-
-```
-FINAL-1/
-├── backend1/           # Python backend
-│   ├── app/           # Backend application code
-│   ├── .env           # Environment variables
+```text
+RESU_AI/
+├── backend1/             # Python backend
+│   ├── app/              # Backend application code
 │   ├── requirements.txt  # Python dependencies
-│   └── run.py         # Entry point for the backend
-├── frontend-react/     # React frontend
-├── node_modules/       # Node.js dependencies
-├── package.json        # Node.js project configuration
-└── README.md           # This file
+│   └── run.py            # Backend entry point
+├── frontend-react/       # React frontend
+├── docker-compose.yml    # Multi-container setup (Frontend, Backend, MongoDB)
+├── package.json          # Root Node.js project configuration
+└── README.md             # Project documentation
 ```
 
-## Prerequisites
+---
 
-- Node.js (v14 or later)
-- Python (3.7 or later)
-- pip (Python package manager)
-- npm or yarn (Node.js package manager)
+## ✅ Prerequisites
 
-## Getting Started
+- **Docker & Docker Compose** (recommended for containerized setup)
+- **Node.js** (v14 or later) & **npm** or **yarn** (for local frontend setup)
+- **Python** (3.7 or later) & **pip** (for local backend setup)
+- **MongoDB** (if running locally without Docker)
 
-## Run With Docker
+---
 
-From the project root, run:
+## 🚀 Getting Started
+
+### Option 1: Run with Docker
+
+From the project root, start all services:
 
 ```bash
 docker compose up --build
 ```
 
 This starts:
+- **Frontend:** `http://localhost:3000`
+- **Backend API:** `http://localhost:8000`
+- **MongoDB:** `localhost:27017`
 
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:8000
-- MongoDB: localhost:27017
-
-To stop containers:
+To stop the containers:
 
 ```bash
 docker compose down
 ```
 
-To stop and also remove persisted Mongo data volume:
+To stop the containers and remove the persisted MongoDB data volume:
 
 ```bash
 docker compose down -v
 ```
 
-### Backend Setup
+### Option 2: Run Locally (Manual)
+
+#### Backend Setup
 
 1. Navigate to the backend directory:
    ```bash
    cd backend1
    ```
-
-2. Create a virtual environment (recommended):
+2. Create and activate a virtual environment (recommended):
    ```bash
    python -m venv .venv
    .\.venv\Scripts\activate  # On Windows
    ```
-
 3. Install Python dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-
-4. Set up environment variables in `.env` file (if any required)
-
-5. Run the backend server:
+4. Configure environment variables in a `.env` file if required.
+5. Start the backend server:
    ```bash
    python run.py
    ```
 
-### Frontend Setup
+#### Frontend Setup
 
 1. Navigate to the frontend directory:
    ```bash
    cd frontend-react
    ```
-
 2. Install Node.js dependencies:
    ```bash
    npm install
    # or
    yarn install
    ```
-
 3. Start the development server:
    ```bash
    npm start
@@ -112,118 +110,93 @@ docker compose down -v
    yarn start
    ```
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📜 Available Frontend Scripts
 
-- `npm start` or `yarn start` - Starts the development server
-- `npm test` or `yarn test` - Launches the test runner
-- `npm run build` or `yarn build` - Builds the app for production
+From the `frontend-react/` directory, you can run:
 
-## Dependencies
+- `npm start` / `yarn start` – Starts the development server
+- `npm test` / `yarn test` – Launches the test runner
+- `npm run build` / `yarn build` – Builds the app for production
 
-### Backend
+---
 
-- Python 3.7+
-- See `backend1/requirements.txt` for Python dependencies
+## 📦 Dependencies
 
-### Frontend
+- **Backend:** Python 3.7+ (see `backend1/requirements.txt`)
+- **Frontend:** React (see `frontend-react/package.json`)
 
-- React
-- Other frontend dependencies are listed in `frontend-react/package.json`
+---
 
-**PROJECT FEATURES**
+## ✨ Project Features
 
-**🔹 Admin Module (HR Professionals)**
+### 🔹 Admin Module (HR Professionals)
 
-The Admin Module is designed for recruiters and HR teams to streamline the hiring process. With the growing reliance on technology-driven screening, recruiters need tools that provide deep insights, accuracy, and efficiency.
-
-**Key Features:**
-
-**ATS Score Analysis:** Measures how well a resume aligns with applicant tracking systems, helping recruiters identify resumes likely to pass automated screening.
-
-**Education & Percentage Extraction:** Automatically detects academic qualifications, even if formats differ across resumes.
-
-**Certificate Validation:** Confirms the authenticity and relevance of certifications listed by candidates.
-
-**Competitive Programming & LeetCode Activity:** Evaluates coding skills, problem-solving abilities, and technical competency.
-
-**Skill-to-Role Matching**: Suggests suitable job roles based on candidate skills and experience.
-
-**Guidance & Recommendations:** Offers personalized recommendations to candidates for improving their profiles.
-
-**Impact:** Reduces manual workload for HR, improves accuracy in candidate shortlisting, and accelerates the hiring process by presenting clear, structured insights.
-
-**🔹 Trainer Module (Placement Trainers & Coordinators)**
-
-The Trainer Module serves as a comprehensive student evaluation and guidance tool. Trainers and placement coordinators can now monitor student performance, identify skill gaps, and provide tailored advice to improve career readiness.
+Designed for recruiters and HR teams to streamline candidate screening with structured, data-driven insights.
 
 **Key Features:**
+- **ATS Score Analysis:** Measures how well a resume aligns with applicant tracking systems to identify candidates likely to pass automated screening.
+- **Education & Percentage Extraction:** Automatically detects academic qualifications across varying resume formats.
+- **Certificate Validation:** Confirms the authenticity and relevance of listed certifications.
+- **Competitive Programming & LeetCode Activity:** Evaluates coding skills, problem-solving ability, and technical competency.
+- **Skill-to-Role Matching:** Suggests suitable job roles based on candidate skills and experience.
+- **Guidance & Recommendations:** Provides personalized recommendations to help candidates improve their profiles.
 
-**Filtering & Shortlisting:** Quickly identify students suitable for specific companies or roles based on their resumes and skill profiles.
+> **Impact:** Reduces manual HR workload, improves shortlisting accuracy, and accelerates hiring with structured insights.
 
-**Structured Insights:** Provides a detailed analysis of students’ strengths, weaknesses, and potential improvement areas.
+### 🔹 Trainer Module (Placement Trainers & Coordinators)
 
-**Resume Improvement Guidance:** Offers actionable suggestions to help students create professional, ATS-compliant resumes.
-
-**Impact:** Helps trainers systematically prepare students for campus placements, bridging the gap between academic learning and industry expectations.
-
-**🔹 User Module (Job Seekers)**
-
-The User Module empowers individuals to create high-quality, impactful resumes with ease. It provides instant feedback and AI-driven suggestions, ensuring their resume is optimized for both humans and ATS systems.
+A student evaluation and guidance tool for monitoring performance, identifying skill gaps, and preparing students for placements.
 
 **Key Features:**
+- **Filtering & Shortlisting:** Quickly identify students suited for specific companies or roles based on resumes and skill profiles.
+- **Structured Insights:** Detailed analysis of student strengths, weaknesses, and improvement areas.
+- **Resume Improvement Guidance:** Actionable suggestions to help students build professional, ATS-compliant resumes.
 
-**Resume Builder:** Enables users to create structured, professional resumes quickly and efficiently.
+> **Impact:** Helps trainers systematically prepare students for campus placements and bridge the gap between academics and industry expectations.
 
-**Smart Suggestions**: Guides users on improving format, structure, and skills presentation.
+### 🔹 User Module (Job Seekers)
 
-**Instant Resume Evaluation:** Offers real-time feedback based on modern hiring standards and industry best practices.
+Empowers individuals to build impactful resumes with instant AI-driven feedback.
 
-**Impact:** Users gain confidence in their resumes, ensuring better chances of getting noticed by recruiters and increasing their employability.
+**Key Features:**
+- **Resume Builder:** Create structured, professional resumes quickly and efficiently.
+- **Smart Suggestions:** Guidance on improving format, structure, and skills presentation.
+- **Instant Resume Evaluation:** Real-time feedback aligned with modern hiring standards and industry best practices.
 
-**🔹 Additional Highlights**
+> **Impact:** Increases candidate confidence, improves recruiter visibility, and boosts employability.
 
-**Automation & Intelligence:** Integrates advanced AI algorithms to analyze resumes accurately and provide actionable insights.
+---
 
-**Comprehensive Evaluation:** Combines academic records, certifications, coding activity, and skill sets to generate a holistic candidate profile.
+## 🌟 Additional Highlights
 
-**User-Friendly Design:** Intuitive interface ensures all users—HR, trainers, or job seekers—can navigate and utilize the system effortlessly.
+- **Automation & Intelligence:** Uses AI algorithms to analyze resumes and deliver actionable insights.
+- **Comprehensive Evaluation:** Combines academic records, certifications, coding activity, and skill sets into a holistic candidate profile.
+- **User-Friendly Design:** Intuitive interface tailored for HR professionals, trainers, and job seekers.
+- **Scalable Solution:** Suitable for both corporate hiring teams and educational institutions of any size.
 
-**Scalable Solution:** Supports organizations of any size, making it suitable for both corporate hiring and educational institutions.
+---
 
-**🔹 Why Resume Insight Matters**
+## 💡 Why Resume Insight Matters
 
-**For Recruiters**: Reduces repetitive manual evaluation, ensures accurate shortlisting, and accelerates hiring.
+- **For Recruiters:** Reduces repetitive manual evaluation, improves shortlisting accuracy, and speeds up hiring.
+- **For Trainers:** Provides structured evaluation tools, highlights skill gaps, and supports personalized student guidance.
+- **For Job Seekers:** Enables creation of ATS-compliant, professional resumes to improve employability and confidence.
 
-**For Trainers:** Provides structured evaluation tools, identifies skill gaps, and supports students with personalized guidance.
+Resume Insight acts as a career companion bridging candidates, educators, and recruiters with informed, data-driven decisions.
 
-**For Job Seekers:** Enables the creation of ATS-compliant, professional resumes, improving employability and confidence.
+---
 
-Resume Insight is more than a tool—it is a career companion that bridges the gap between candidates, educators, and recruiters. By automating evaluation and providing smart recommendations, it ensures everyone in the hiring ecosystem can make informed, data-driven decisions.
+## 🔮 Future Enhancements
 
-**🔹 Future Enhancements**
+- Integration of LinkedIn and GitHub data for automatic profile enrichment.
+- Interactive dashboards for HR and trainers to visualize candidate and student performance trends.
+- Resume ranking and comparison for large applicant pools.
+- Personalized career growth suggestions based on industry trends and AI predictions.
 
-Integration of LinkedIn and GitHub data for automatic profile enrichment.
+---
 
-Interactive dashboards for HR and trainers to visualize candidate/student performance trends.
+## 👤 Author
 
-Resume ranking and comparison for large applicant pools.
-
-Personalized career growth suggestions based on industry trends and AI predictions.
-
-**👥 Project Team**
-
-This project was conceptualized, designed, and developed by:
-
-**Yuvashri**
-
-**Srivarsha**
-
-Together, the team combined expertise in AI, software development, and user experience to create a comprehensive career assistance platform that serves HR, trainers, and job seekers alike.
-
-
-
-
-
-
+This project was conceptualized, designed, and developed by **Yuvashri**.
